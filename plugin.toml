@@ -1,0 +1,33 @@
+api = 1
+
+[plugin]
+id = "usdb"
+name = "USDB"
+version = "0.3.0"
+description = "Download UltraStar Database charts with linked YouTube audio and video."
+homepage = "https://usdb.animux.de/"
+
+[run.default]
+command = "uv"
+args = ["run", "--no-project", "--python", "3.12", "python", "-X", "utf8", "-B", "plugin.py"]
+
+[source]
+decade_filter = true
+metadata_filters = true
+sorts = ["newest", "views", "rating"]
+
+[[options]]
+key = "username"
+type = "text"
+label = "USDB username"
+
+[[options]]
+key = "password"
+type = "password"
+label = "USDB password"
+
+[[options]]
+key = "download_video"
+type = "checkbox"
+label = "Download linked YouTube videos"
+default = true
